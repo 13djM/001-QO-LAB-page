@@ -6,6 +6,8 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+    margin-bottom: 0 !important;
+    /* Override legacy style.min.css margin */
 }
 
 .container {
@@ -80,41 +82,96 @@ body {
 
 /* Footer */
 .footer {
-    background-color: var(--color-bg-footer);
-    color: var(--color-text-main);
-    padding: var(--space-xxl) 0;
+    background: linear-gradient(90deg, #902035 0%, #b03045 50%, #902035 100%);
+    color: white;
+    /* Default text color (though we override specific elements) */
+    padding: var(--space-lg) 0;
     margin-top: auto;
+    position: relative !important;
+    /* Override legacy absolute positioning */
+    width: 100%;
 }
 
 .footer__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    display: flex;
+    /* Use flexbox for Left-Center-Right alignment */
+    justify-content: space-between;
+    align-items: flex-start;
     gap: var(--space-xl);
+    flex-wrap: wrap;
+    /* Allow wrapping on mobile */
+}
+
+/* Ensure columns take appropriate space */
+.footer__col {
+    flex: 1;
+    min-width: 100px;
+    /* Minimum width before wrapping */
+}
+
+/* Specific alignment for columns */
+.footer__col:first-child {
+    text-align: left;
+}
+
+.footer__col:nth-child(2) {
+    text-align: center;
+}
+
+.footer__col:last-child {
+    text-align: right;
 }
 
 .footer__col h3 {
-    color: var(--color-primary);
+    color: white;
+    /* Bold White Headers */
+    font-weight: 700;
     margin-bottom: var(--space-md);
     font-size: var(--size-lg);
 }
 
+.footer__col p {
+    color: #e0e0e0;
+    /* Light Grey for content */
+    margin-bottom: 4px;
+}
+
 .footer__link {
     display: block;
-    color: var(--color-text-main);
+    color: #e0e0e0;
+    /* Light Grey for links */
     text-decoration: none;
     margin-bottom: var(--space-sm);
     transition: color var(--transition-fast);
 }
 
 .footer__link:hover {
-    color: var(--color-primary-light);
+    color: white;
+    /* Hover to white */
+    text-decoration: none;
 }
 
 .footer__copyright {
     text-align: center;
     margin-top: var(--space-xl);
     padding-top: var(--space-lg);
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-light);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    /* Semi-transparent white border */
+    color: rgba(255, 255, 255, 0.7);
     font-size: var(--size-sm);
+}
+
+/* Mobile Responsiveness for Footer */
+@media (max-width: 768px) {
+    .footer__grid {
+        flex-direction: column;
+        text-align: center !important;
+    }
+
+    .footer__col:first-child,
+    .footer__col:nth-child(2),
+    .footer__col:last-child {
+        text-align: center;
+        margin-bottom: var(--space-lg);
+    }
 }
