@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Profile | TQO Lab</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar__content">
+            <a href="index.html" class="navbar__brand">TQO <span>Lab</span></a>
+            <button class="navbar__toggle" id="menu-toggle">☰</button>
+            <ul class="navbar__menu" id="nav-menu">
+                <li><a href="index.html" class="navbar__link">Home</a></li>
+                <li><a href="research.html" class="navbar__link">Research</a></li>
+                <li><a href="publications.html" class="navbar__link">Publications</a></li>
+                <li><a href="members.html" class="navbar__link" style="color: var(--color-primary);">Members</a></li>
+                <li><a href="teaching.html" class="navbar__link">Teaching</a></li>
+                <li><a href="contact.html" class="navbar__link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="padding: 60px 0; min-height: 60vh;">
+        <a href="members.html" class="btn btn-outline"
+            style="margin-bottom: 32px; display: inline-flex; align-items: center; padding: 8px 16px;">← Back to
+            Members</a>
+
+        <div id="member-detail" style="display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start;">
+            <div style="text-align: center; grid-column: 1/-1; color: #999;">Loading profile...</div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__col">
+                <h3>Contact</h3>
+                <p>School of Basic Sciences</p>
+                <p>IIT Mandi, Kamand Campus</p>
+                <p>Mandi - 175005, India</p>
+            </div>
+            <div class="footer__copyright">&copy; 2026 TQO Lab.</div>
+        </div>
+    </footer>
+
+    <!-- Load data/logic first. members.js contains the data and grid logic. -->
+    <script src="assets/js/members.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const memberId = params.get('id');
+            const container = document.getElementById('member-detail');
+
+            if (!memberId) {
+                container.innerHTML = 'Member not specified.';
+                return;
+            }
+
+            try {
+                // Use the global membersData from members.js
+                // Ensure membersData is available. If members.js is loaded, it should be.
+
+                let member;
+                if (typeof membersData !== 'undefined') {
+                    member = membersData.find(m => m.id === memberId);
+                } else {
+                    // Fallback if members.js logic changes or isn't loaded yet (though it should be)
+                    // In a real scenario we'd want a more robust info sharing, but for this simple static site:
+                    const response = await fetch('assets/data/members.json');
+                    const data = await response.json();
+                    member = data.members.find(m => m.id === memberId);
+                }
+
+                if (!member) {
+                    container.innerHTML = 'Member not found.';
+                    return;
+                }
+
+                const imgPath = member.photo || 'assets/images/placeholder.jpg';
+
+                container.innerHTML = `
+                    <div style="background: white; padding: 16px; border-radius: 8px; box-shadow: var(--shadow-sm);">
+                        <img src="${imgPath}" alt="${member.name}" style="width: 100%; border-radius: 4px; aspect-ratio: 1; object-fit: cover;" onerror="this.src='https://via.placeholder.com/400x400?text=${member.name[0]}'">
+                        <div style="margin-top: 16px;">
+                            <h3 style="font-size: 16px; color: var(--color-secondary); margin-bottom: 8px;">Contact</h3>
+                            <p style="font-size: 14px; margin-bottom: 4px;">📧 <a href="mailto:${member.email}" style="color: var(--color-primary);">${member.email}</a></p>
+                            ${member.phone ? `<p style="font-size: 14px; margin-bottom: 4px;">📞 ${member.phone}</p>` : ''}
+                            ${member.scholar ? `<p style="font-size: 14px; margin-top: 12px;"><a href="${member.scholar}" target="_blank" style="color: var(--color-primary);">Google Scholar Profile ↗</a></p>` : ''}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h1 style="font-size: 32px; font-family: var(--font-serif); margin-bottom: 8px;">${member.name}</h1>
+                        <p style="font-size: 20px; color: var(--color-text-light); margin-bottom: 24px;">${member.title}</p>
+                        
+                        <div style="margin-bottom: 32px;">
+                            <h2 style="font-size: 20px; color: var(--color-primary); margin-bottom: 12px; border-bottom: 2px solid var(--color-border); padding-bottom: 8px;">Biography</h2>
+                            <p style="line-height: 1.8;">${member.bio || 'Bio not available.'}</p>
+                        </div>
+                        
+                         <div style="margin-bottom: 32px;">
+                            <h2 style="font-size: 20px; color: var(--color-primary); margin-bottom: 12px; border-bottom: 2px solid var(--color-border); padding-bottom: 8px;">Research Interests</h2>
+                            <ul style="list-style: disc; margin-left: 20px; line-height: 1.6;">
+                                ${member.interests.map(i => `<li>${i}</li>`).join('')}
+                            </ul>
+                        </div>
+                        
+                        ${member.education ? `
+                            <div style="margin-bottom: 32px;">
+                                <h2 style="font-size: 20px; color: var(--color-primary); margin-bottom: 12px; border-bottom: 2px solid var(--color-border); padding-bottom: 8px;">Education</h2>
+                                <ul style="list-style: none; padding-left: 0; line-height: 1.6;">
+                                    ${member.education.map(e => `<li style="margin-bottom: 8px;">🎓 ${e}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+
+                         ${member.experience ? `
+                            <div style="margin-bottom: 32px;">
+                                <h2 style="font-size: 20px; color: var(--color-primary); margin-bottom: 12px; border-bottom: 2px solid var(--color-border); padding-bottom: 8px;">Experience</h2>
+                                <ul style="list-style: none; padding-left: 0; line-height: 1.6;">
+                                    ${member.experience.map(e => `<li style="margin-bottom: 8px;">💼 ${e}</li>`).join('')}
+                                </ul>
+                            </div>
+                        ` : ''}
+
+                    </div>
+                `;
+
+                // Responsive fix for grid
+                if (window.innerWidth < 768) {
+                    container.style.gridTemplateColumns = '1fr';
+                }
+
+            } catch (e) {
+                console.error(e);
+                container.innerHTML = 'Error loading profile.';
+            }
+        });
+    </script>
+</body>
+
+</html>

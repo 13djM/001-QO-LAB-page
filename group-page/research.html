@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research | TQO Lab</title>
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar__content">
+            <a href="index.html" class="navbar__brand">TQO <span>Lab</span></a>
+            <button class="navbar__toggle" id="menu-toggle">☰</button>
+            <ul class="navbar__menu" id="nav-menu">
+                <li><a href="index.html" class="navbar__link">Home</a></li>
+                <li><a href="research.html" class="navbar__link" style="color: var(--color-primary);">Research</a></li>
+                <li><a href="publications.html" class="navbar__link">Publications</a></li>
+                <li><a href="members.html" class="navbar__link">Members</a></li>
+                <li><a href="teaching.html" class="navbar__link">Teaching</a></li>
+                <li><a href="contact.html" class="navbar__link">Contact</a></li>
+                <li><a href="contact.html" class="btn btn-outline" style="padding: 8px 16px;">Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="section-header" style="padding: 60px 0; background-color: var(--color-bg-body);">
+        <h1 class="section-title">Research Themes</h1>
+        <p class="section-subtitle">Exploring the quantum nature of light and matter.</p>
+    </header>
+
+    <main class="container" style="padding-bottom: 80px;">
+        <div style="display: flex; flex-direction: column; gap: 60px;">
+
+            <!-- Theme 1 -->
+            <section style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="assets/images/research/cavity-qed.jpg" alt="Cavity QED"
+                        style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-md); background: #eee; min-height: 200px;">
+                </div>
+                <div style="flex: 1.5; min-width: 300px;">
+                    <h2 style="color: var(--color-secondary); margin-bottom: 16px; font-size: 28px;">Cavity Quantum
+                        Electrodynamics</h2>
+                    <p style="margin-bottom: 16px; line-height: 1.6; color: var(--color-text-light);">
+                        We study strong light-matter interactions at the single-photon level. By placing atoms or
+                        quantum dots inside high-quality optical cavities, we can control spontaneous emission and
+                        realize quantum logic gates.
+                    </p>
+                    <ul
+                        style="margin-left: 20px; list-style-type: disc; color: var(--color-text-main); margin-bottom: 24px;">
+                        <li>Jaynes-Cummings model extensions</li>
+                        <li>Non-Markovian dynamics</li>
+                        <li>Dissipative phase transitions</li>
+                    </ul>
+                </div>
+            </section>
+
+            <hr style="border: 0; border-top: 1px solid var(--color-border);">
+
+            <!-- Theme 2 -->
+            <section
+                style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap; flex-direction: row-reverse;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="assets/images/research/nanophotonics.jpg" alt="Nanophotonics"
+                        style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-md); background: #eee; min-height: 200px;">
+                </div>
+                <div style="flex: 1.5; min-width: 300px;">
+                    <h2 style="color: var(--color-secondary); margin-bottom: 16px; font-size: 28px;">Nanophotonics &
+                        Plasmons</h2>
+                    <p style="margin-bottom: 16px; line-height: 1.6; color: var(--color-text-light);">
+                        Confining light to sub-diffraction limits using metallic nanostructures allows us to probe
+                        quantum phenomena at the nanoscale. We investigate plasmonic waveguides and entanglement
+                        generation in these systems.
+                    </p>
+                    <ul
+                        style="margin-left: 20px; list-style-type: disc; color: var(--color-text-main); margin-bottom: 24px;">
+                        <li>Surface plasmon polaritons</li>
+                        <li>Quantum emitter coupling</li>
+                        <li>Loss compensation</li>
+                    </ul>
+                </div>
+            </section>
+
+            <hr style="border: 0; border-top: 1px solid var(--color-border);">
+
+            <!-- Theme 3 -->
+            <section style="display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img src="assets/images/research/open-systems.jpg" alt="Open Systems"
+                        style="width: 100%; border-radius: 8px; box-shadow: var(--shadow-md); background: #eee; min-height: 200px;">
+                </div>
+                <div style="flex: 1.5; min-width: 300px;">
+                    <h2 style="color: var(--color-secondary); margin-bottom: 16px; font-size: 28px;">Floquet Engineering
+                    </h2>
+                    <p style="margin-bottom: 16px; line-height: 1.6; color: var(--color-text-light);">
+                        Periodically driving a quantum system can result in novel phases of matter. We theoretically
+                        explore how to engineer effective Hamiltonians using time-dependent fields.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__col">
+                <h3>Contact</h3>
+                <p>School of Basic Sciences</p>
+                <p>IIT Mandi, Kamand Campus</p>
+                <p>Mandi - 175005, India</p>
+            </div>
+            <div class="footer__col">
+                <h3>Quick Links</h3>
+                <a href="research.html" class="footer__link">Research Themes</a>
+                <a href="members.html" class="footer__link">Group Members</a>
+                <a href="publications.html" class="footer__link">Publications</a>
+            </div>
+            <div class="footer__col">
+                <h3>Affiliations</h3>
+                <p>Indian Institute of Technology Mandi</p>
+            </div>
+        </div>
+        <div class="footer__copyright">&copy; 2026 TQO Lab.</div>
+    </footer>
+
+    <script src="assets/js/navigation.js"></script>
+</body>
+
+</html>
