@@ -2,6 +2,12 @@
 body {
     background-color: var(--color-bg-body);
     color: var(--color-text-main);
+    --color-bg-body: #f8f9fa;
+    --font-sans: 'Inter', sans-serif;
+    --container-width: 1200px;
+    --header-height: 80px;
+    --logo-height: 50px;
+    /* Control for logo scale */
     font-family: var(--font-sans);
     display: flex;
     flex-direction: column;
@@ -28,6 +34,13 @@ body {
     height: var(--header-height);
     display: flex;
     align-items: center;
+    transition: transform 0.3s ease-in-out;
+    /* Smooth slide effect */
+}
+
+/* Hidden state for navbar (mobile scroll) */
+.navbar.navbar--hidden {
+    transform: translateY(-100%);
 }
 
 .navbar__content {
@@ -38,13 +51,18 @@ body {
 }
 
 .navbar__brand {
+    font-size: 1.25rem;
     font-weight: 700;
-    font-size: var(--size-lg);
     color: var(--color-primary);
     text-decoration: none;
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
+}
+
+.navbar__logo {
+    height: var(--logo-height);
+    width: auto;
+    object-fit: contain;
 }
 
 .navbar__brand span {
