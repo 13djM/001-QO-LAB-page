@@ -200,15 +200,24 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    text-decoration: none;
-    /* For the wrapping anchor if used, or internal links */
+    text-decoration: none !important;
+    /* Force no underline */
     border: 1px solid transparent;
+    color: inherit;
 }
 
 .member-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
     border-color: #eee;
+    text-decoration: none !important;
+    color: inherit;
+}
+
+.member-card:focus,
+.member-card:active {
+    text-decoration: none !important;
+    color: inherit;
 }
 
 .member-card-img {
@@ -232,6 +241,11 @@
     /* Darker text for name */
     font-family: var(--font-sans);
     font-weight: 600;
+}
+
+.member-card:hover .member-card-name {
+    color: var(--color-primary);
+    /* Highlight name on hover */
 }
 
 .member-card-role {
@@ -264,7 +278,7 @@
     align-items: center;
 }
 
-.member-card-link:hover {
+.member-card:hover .member-card-link {
     text-decoration: none;
     color: var(--color-secondary);
 }
