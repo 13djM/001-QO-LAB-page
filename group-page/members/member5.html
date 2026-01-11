@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Kumar | TQO Lab</title>
+    <!-- External CSS -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../css/style.min.css" rel="stylesheet" type="text/css">
+    <link href="../css/navbar-paper.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../assets/css/reset.css">
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link rel="stylesheet" href="../assets/css/member-profile.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container navbar__content">
+            <a href="../index.html" class="navbar__brand">
+                <img src="../assets/images/logo.png" alt="TQO Lab Logo" class="navbar__logo">
+            </a>
+            <button class="navbar__toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+            <ul class="navbar__menu" id="nav-menu">
+                <li><a href="../index.html" class="navbar__link">Home</a></li>
+                <li><a href="../research.html" class="navbar__link">Research</a></li>
+                <li><a href="../publications.html" class="navbar__link">Publications</a></li>
+                <li><a href="../members.html" class="navbar__link" style="color: var(--color-primary);">Members</a></li>
+                <li><a href="../teaching.html" class="navbar__link">Teaching</a></li>
+                <li><a href="../contact.html" class="navbar__link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 60px; padding-bottom: 60px; min-height: 60vh;">
+        <a href="../members.html" class="btn btn-outline"
+            style="margin-bottom: 32px; display: inline-flex; align-items: center; padding: 8px 16px;">← Back to
+            Members</a>
+
+        <!-- Academic Layout for Researcher -->
+        <div class="row">
+            <!-- Left Column: Photo & Contact -->
+            <div class="col-md-3 col-sm-4">
+                <div class="profile-card">
+                    <img src="../assets/images/placeholder.jpg" alt="M. Kumar" class="profile-img"
+                        onerror="this.src='https://via.placeholder.com/400x400?text=MK'">
+
+                    <div class="contact-info">
+                        <h3 class="profile-section-title-small">Contact</h3>
+                        <p class="contact-item">📧 <a href="mailto:m_kumar@iitmandi.ac.in"
+                                style="color: var(--color-primary);">m_kumar@iitmandi.ac.in</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Details -->
+            <div class="col-md-9 col-sm-8" style="padding-left: 24px;">
+                <h1 class="profile-name">M. Kumar</h1>
+                <p class="profile-title">Research Associate</p>
+
+                <div style="margin-bottom: 32px;">
+                    <h3 class="profile-section-title">Biography</h3>
+                    <p class="profile-text profile-text-light">
+                        Interdisciplinary research in sustainable systems and applications.
+                    </p>
+                </div>
+
+                <div style="margin-bottom: 32px;">
+                    <h3 class="profile-section-title">Research Areas</h3>
+                    <ul class="profile-list profile-list-light">
+                        <li>Sustainable Systems</li>
+                        <li>Applications</li>
+                        <li>Data Analysis</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 32px;">
+                    <h3 class="profile-section-title">Education</h3>
+                    <ul class="profile-list profile-list-none profile-list-light profile-list-item-spacing">
+                        <li><strong>PhD (Energy Science)</strong>, Tech University</li>
+                        <li><strong>MTech</strong>, Regional Institute</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__col">
+                <h3>Contact</h3>
+                <p>School of Basic Sciences</p>
+                <p>IIT Mandi, Kamand Campus</p>
+                <p>Mandi - 175005, India</p>
+                <br>
+                <p>Email: ppathak@iitmandi.ac.in</p>
+            </div>
+            <div class="footer__col">
+                <h3>Quick Links</h3>
+                <a href="../research.html" class="footer__link">Research Themes</a>
+                <a href="../members.html" class="footer__link">Group Members</a>
+                <a href="../publications.html" class="footer__link">Publications</a>
+                <a href="../teaching.html" class="footer__link">Teaching Resources</a>
+            </div>
+            <div class="footer__col">
+                <h3>Affiliations</h3>
+                <p>Indian Institute of Technology Mandi</p>
+                <p>School of Basic Sciences</p>
+            </div>
+        </div>
+        <div class="footer__copyright">
+            &copy; 2026 Theoretical Quantum Optics Lab, IIT Mandi.
+        </div>
+    </footer>
+
+    <script src="../assets/js/navigation.js"></script>
+</body>
+
+</html>
