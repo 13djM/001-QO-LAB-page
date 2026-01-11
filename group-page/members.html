@@ -51,85 +51,49 @@
     </header>
 
     <main class="container" style="padding-bottom: 80px;">
-        <div id="members-grid"
-            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-xl);">
+        <!-- Principal Investigator Section -->
+        <section id="pi-section" style="margin-bottom: 60px;">
+            <h2 class="section-title"
+                style="font-size: 24px; margin-bottom: 30px; text-align: left; border-bottom: 2px solid var(--color-border); padding-bottom: 10px;">
+                Principal Investigator</h2>
+            <div id="pi-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-xl); max-width: 100%;">
+                <!-- PI card will be injected here -->
+            </div>
+        </section>
 
-            <!-- Member 1: PI -->
-            <a href="members/member1.html" class="member-card card">
-                <img src="assets/images/members/pathak.jpg" alt="Dr. Pradyumna Kumar Pathak" class="member-card-img"
-                    onerror="this.src='https://via.placeholder.com/400x400?text=P'">
-                <div class="member-card-content">
-                    <h3 class="member-card-name">Dr. Pradyumna Kumar Pathak</h3>
-                    <p class="member-card-role">Principal Investigator</p>
-                    <p class="member-card-interests">Quantum Optics • Quantum Information • Nanophotonics</p>
-                    <div class="member-card-footer">
-                        <span class="member-card-link">View Profile <i class="fa fa-arrow-right"
-                                style="margin-left: 4px; font-size: 12px;"></i></span>
-                    </div>
-                </div>
-            </a>
+        <!-- PhD Scholars Section -->
+        <section id="phd-section" style="margin-bottom: 60px;">
+            <h2 class="section-title"
+                style="font-size: 28px; margin-bottom: 30px; text-align: left; color: var(--color-primary);">PhD
+                Scholars</h2>
+            <div id="phd-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-xl);">
+                <!-- PhD cards will be injected here -->
+            </div>
+        </section>
 
-            <!-- Member 2: Student -->
-            <a href="members/member2.html" class="member-card card">
-                <img src="assets/images/members/student-01.jpg" alt="L. Addepalli" class="member-card-img"
-                    onerror="this.src='https://via.placeholder.com/400x400?text=LA'">
-                <div class="member-card-content">
-                    <h3 class="member-card-name">L. Addepalli</h3>
-                    <p class="member-card-role">PhD Scholar</p>
-                    <p class="member-card-interests">Cavity QED • Lasing • Quantum Dots</p>
-                    <div class="member-card-footer">
-                        <span class="member-card-link">View Profile <i class="fa fa-arrow-right"
-                                style="margin-left: 4px; font-size: 12px;"></i></span>
-                    </div>
-                </div>
-            </a>
+        <!-- Project Students Section -->
+        <section id="project-section" style="margin-bottom: 60px;">
+            <h2 class="section-title"
+                style="font-size: 28px; margin-bottom: 30px; text-align: left; color: var(--color-primary);">Project
+                Students</h2>
+            <div id="project-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-xl);">
+                <!-- Project Student cards will be injected here -->
+            </div>
+        </section>
 
-            <!-- Member 3: S. K. Hazra -->
-            <a href="members/member3.html" class="member-card card">
-                <img src="assets/images/members/student-02.jpg" alt="S. K. Hazra" class="member-card-img"
-                    onerror="this.src='https://via.placeholder.com/400x400?text=SK'">
-                <div class="member-card-content">
-                    <h3 class="member-card-name">S. K. Hazra</h3>
-                    <p class="member-card-role">PhD Scholar</p>
-                    <p class="member-card-interests">Nonlinear Optics • Semiconductor Physics • Vector Beams</p>
-                    <div class="member-card-footer">
-                        <span class="member-card-link">View Profile <i class="fa fa-arrow-right"
-                                style="margin-left: 4px; font-size: 12px;"></i></span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Member 4: H. Singh -->
-            <a href="members/member4.html" class="member-card card">
-                <img src="assets/images/members/postdoc-01.jpg" alt="H. Singh" class="member-card-img"
-                    onerror="this.src='https://via.placeholder.com/400x400?text=HS'">
-                <div class="member-card-content">
-                    <h3 class="member-card-name">H. Singh</h3>
-                    <p class="member-card-role">Postdoctoral Fellow</p>
-                    <p class="member-card-interests">Photon Sources • Phonon Physics • Microcavities</p>
-                    <div class="member-card-footer">
-                        <span class="member-card-link">View Profile <i class="fa fa-arrow-right"
-                                style="margin-left: 4px; font-size: 12px;"></i></span>
-                    </div>
-                </div>
-            </a>
-
-            <!-- Member 5: M. Kumar -->
-            <a href="members/member5.html" class="member-card card">
-                <img src="assets/images/placeholder.jpg" alt="M. Kumar" class="member-card-img"
-                    onerror="this.src='https://via.placeholder.com/400x400?text=MK'">
-                <div class="member-card-content">
-                    <h3 class="member-card-name">M. Kumar</h3>
-                    <p class="member-card-role">Research Associate</p>
-                    <p class="member-card-interests">Sustainable Systems • Applications • Data Analysis</p>
-                    <div class="member-card-footer">
-                        <span class="member-card-link">View Profile <i class="fa fa-arrow-right"
-                                style="margin-left: 4px; font-size: 12px;"></i></span>
-                    </div>
-                </div>
-            </a>
-
-        </div>
+        <!-- Past Members Section -->
+        <section id="alumni-section" style="margin-bottom: 60px;">
+            <h2 class="section-title"
+                style="font-size: 28px; margin-bottom: 30px; text-align: left; color: var(--color-primary);">Past
+                Members</h2>
+            <div id="alumni-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-xl);">
+                <!-- Alumni cards will be injected here -->
+            </div>
+        </section>
     </main>
 
     <footer class="footer">
@@ -160,6 +124,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/members.js"></script>
     <script src="assets/js/navigation.js"></script>
 </body>
 

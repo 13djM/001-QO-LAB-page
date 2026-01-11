@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Solarized Light Burgundy Palette */
+            --bg-color: #fdf6f6;
+            --text-main: #5d1a1a;
+            --text-muted: #a37f7f;
+            --accent-color: #8a3333;
+        }
+
+        body {
+            font-family: 'Courier Prime', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Typewriter Animation Logic */
+        .typewriter-text {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid var(--text-main);
+            width: 0;
+            animation: 
+                typing 3.5s steps(30, end) forwards,
+                blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--text-main) }
+        }
+
+        /* Animated Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-muted);
+            opacity: 0.2;
+            border-radius: 2px;
+            margin: 40px auto 0;
+            overflow: hidden;
+            max-width: 200px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-color);
+            border-radius: 2px;
+            animation: loading 3s ease-in-out infinite;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; transform: translateX(-100%); }
+            50% { width: 100%; transform: translateX(0%); }
+            100% { width: 0%; transform: translateX(100%); }
+        }
+
+        /* Dark mode variation: Solarized Dark Burgundy */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #1a0a0a;
+                --text-main: #e2c2c2;
+                --text-muted: #8d6262;
+                --accent-color: #d18a8a;
+            }
+        }
+    </style>
+</head>
+<body class="p-6">
+
+    <div class="text-center max-w-xl">
+        <div class="mb-8">
+            <!-- SVG Icon with accent color -->
+            <svg class="mx-auto w-12 h-12 mb-6" style="color: var(--accent-color); opacity: 0.4;" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+        </div>
+
+        <h1 class="text-xl md:text-2xl lg:text-3xl font-medium tracking-tight">
+            <span class="typewriter-text">
+                Webpage under construction...
+            </span>
+        </h1>
+        
+        <p class="mt-6 text-sm tracking-widest uppercase" style="color: var(--text-muted);">
+            Coming Soon
+        </p>
+
+        <!-- Animated progress line integrated from reference -->
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+</body>
+</html>

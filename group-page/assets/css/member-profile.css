@@ -282,3 +282,55 @@
     text-decoration: none;
     color: var(--color-secondary);
 }
+
+/* Compact Member Card (for Project Students & Alumni) */
+.member-card-compact {
+    background: white;
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    transition: none;
+    text-decoration: none;
+}
+
+.member-card-compact .member-card-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: none;
+}
+
+.member-card-compact .member-card-content {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.member-card-compact .member-card-name {
+    font-size: 16px;
+    margin: 0 0 4px 0;
+    color: var(--color-text-main);
+}
+
+.member-card-compact .member-card-role {
+    font-size: 13px;
+    margin: 0;
+    color: #666;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Remove hover effects for compact cards */
+.member-card-compact:hover {
+    transform: none;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    border-color: #e0e0e0;
+}
