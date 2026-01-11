@@ -237,8 +237,8 @@
 .member-card-name {
     margin: 0 0 8px 0;
     font-size: 18px;
-    color: #333;
-    /* Darker text for name */
+    color: var(--color-text-main);
+    /* Was #333 */
     font-family: var(--font-sans);
     font-weight: 600;
 }
