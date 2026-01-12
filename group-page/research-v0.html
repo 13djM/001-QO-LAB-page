@@ -30,6 +30,8 @@
 
         body {
             background-color: var(--color-bg-body);
+            overflow-x: hidden;
+            /* Prevent horizontal scroll */
         }
 
         .research-hero {
@@ -86,8 +88,8 @@
         .arenas-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 1px 80px;
-            /* 1px side padding */
+            padding: 0 15px 80px;
+            /* Standard padding */
         }
 
         /* Individual Research Area Box */
@@ -200,16 +202,18 @@
 
         @media (max-width: 767px) {
             .arenas-container {
-                /* Constrain padding as requested */
+                padding-left: 15px;
+                padding-right: 15px;
             }
 
             .mobile-tight-padding {
-                padding-left: 1px;
-                padding-right: 1px;
+                padding-left: 15px;
+                padding-right: 15px;
             }
 
             .row.display-flex {
                 display: block;
+                /* Force vertical stack */
             }
 
             .arena-text-col {
@@ -218,15 +222,24 @@
 
             .arena-images-wrapper {
                 flex-direction: column;
+                width: 100%;
             }
 
             .paper-highlight-2 {
                 flex: 0 0 100%;
+                width: 100%;
             }
 
             .arena-img-item {
-                height: 250px;
+                height: 250px !important;
+                /* Force height */
+                min-height: 250px;
+                width: 100%;
                 margin-bottom: 15px;
+            }
+
+            .arena-img-item:last-child {
+                margin-bottom: 0;
             }
         }
     </style>
