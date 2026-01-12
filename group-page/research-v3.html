@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Pradyuman K. Pathak - Research Highlights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #667eea;
+            --color-secondary: #764ba2;
+            --color-text: #2c3e50;
+            --color-text-light: #555;
+            --color-text-main: #2c3e50;
+            --color-light: #f5f5f5;
+            --color-dark: #1a1a1a;
+            --color-bg-body: #fafafa;
+            --color-border: #ecf0f1;
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Merriweather', serif;
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        html, body {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--color-text);
+            background: var(--color-bg-body);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar__content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .navbar__brand {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-family: var(--font-heading);
+            letter-spacing: -0.5px;
+        }
+
+        .navbar__logo {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .navbar__toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--color-primary);
+        }
+
+        .navbar__menu {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .navbar__link {
+            text-decoration: none;
+            color: var(--color-text);
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .navbar__link:hover {
+            color: var(--color-primary);
+        }
+
+        .navbar__link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width 0.3s ease;
+        }
+
+        .navbar__link:hover::after {
+            width: 100%;
+        }
+
+        /* Header */
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content */
+        main {
+            padding: 60px 20px 80px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        /* Arena Card */
+        .arena-section {
+            display: flex;
+            gap: 40px;
+            align-items: stretch;
+            margin-bottom: 60px;
+            background: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .arena-section.alt {
+            flex-direction: row-reverse;
+        }
+
+        .arena-images {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            align-items: center;
+            justify-items: center;
+        }
+
+        .arena-images.small {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .paper-card {
+            width: 100%;
+            height: 240px;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .paper-card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .paper-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .paper-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .arena-content {
+            flex: 2;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .arena-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 0;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            width: fit-content;
+        }
+
+        .arena-title {
+            font-family: var(--font-heading);
+            font-size: 1.8em;
+            color: var(--color-text);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .arena-period {
+            font-size: 0.95em;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .arena-description {
+            line-height: 1.8;
+            color: var(--color-text-light);
+            font-size: 1em;
+        }
+
+        /* Divider */
+        .divider {
+            border: 0;
+            border-top: 1px solid var(--color-border);
+            margin: 40px 0;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 60px 20px 30px;
+            margin-top: 80px;
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer__col h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer__col p {
+            margin-bottom: 8px;
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .footer__link {
+            display: block;
+            color: #667eea;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            transition: color 0.3s ease;
+        }
+
+        .footer__link:hover {
+            color: #764ba2;
+        }
+
+        .footer__copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+            font-size: 0.9em;
+        }
+
+        /* Overview Section */
+        .overview-section {
+            background: white;
+            padding: 50px 40px;
+            margin-bottom: 80px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .overview-section h2 {
+            font-family: var(--font-heading);
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            color: var(--color-text);
+            font-weight: 700;
+        }
+
+        .overview-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            margin-bottom: 30px;
+            border-radius: 0;
+        }
+
+        .overview-section p {
+            line-height: 1.9;
+            color: var(--color-text-light);
+            margin-bottom: 20px;
+            font-size: 1.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .navbar__menu {
+                gap: 20px;
+            }
+
+            .navbar__link {
+                font-size: 0.85em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .arena-section {
+                flex-direction: column !important;
+                gap: 0;
+            }
+
+            .arena-images {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 20px;
+            }
+
+            .arena-images.small {
+                grid-template-columns: 1fr;
+            }
+
+            .arena-content {
+                padding: 30px 20px;
+            }
+
+            .footer__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .paper-card {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar__toggle {
+                display: block;
+            }
+
+            .navbar__menu {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: white;
+                padding: 20px;
+                box-shadow: var(--shadow-md);
+            }
+
+            .navbar__menu.active {
+                display: flex;
+            }
+
+            .navbar__link {
+                padding: 10px 0;
+                border-bottom: 1px solid var(--color-border);
+            }
+
+            .section-title {
+                font-size: 1.5em;
+            }
+
+            .arena-title {
+                font-size: 1.4em;
+            }
+
+            .arena-images {
+                grid-template-columns: 1fr;
+            }
+
+            .paper-card {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar__content">
+            <a href="#home" class="navbar__brand">
+                🔬 Dr. P.K. Pathak
+            </a>
+            <button class="navbar__toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+            <ul class="navbar__menu" id="nav-menu">
+                <li><a href="#overview" class="navbar__link">Overview</a></li>
+                <li><a href="#arena1" class="navbar__link">Quantum Walks</a></li>
+                <li><a href="#arena2" class="navbar__link">Weak Values</a></li>
+                <li><a href="#arena3" class="navbar__link">Cavity QED</a></li>
+                <li><a href="#arena4" class="navbar__link">Entangled Photons</a></li>
+                <li><a href="#arena5" class="navbar__link">Multi-Photon</a></li>
+                <li><a href="#arena6" class="navbar__link">Phonon Control</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="section-header">
+        <h1 class="section-title">Research Highlights</h1>
+        <p class="section-subtitle">Quantum Optics: Theory to Technology</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Overview -->
+        <section id="overview" class="overview-section">
+            <h2>Research Vision</h2>
+            <div class="overview-divider"></div>
+            <p>
+                Dr. Pathak's research program pioneers the development of <strong>quantum light sources based on semiconductor quantum dots</strong> embedded in photonic crystal cavities. His work bridges fundamental cavity quantum electrodynamics with practical solid-state quantum photonics, addressing both fundamental physics and technological applications for quantum information processing.
+            </p>
+            <p>
+                Over two decades, his research has evolved from foundational atomic cavity QED to cutting-edge <strong>multi-photon quantum lasing, entangled photon generation, and phonon-engineered quantum control</strong> in semiconductor nanostructures. This portfolio showcases six interconnected research arenas representing his continuous pursuit of quantum technologies.
+            </p>
+        </section>
+
+        <!-- Arena 1 -->
+        <section id="arena1" class="arena-section">
+            <div class="arena-images">
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1635070041078-e5b94fbb3d5c?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1518611505868-48510c2e6b11?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1578926078328-123456789012?w=400&h=300&fit=crop');"></div>
+                </div>
+            </div>
+            <div class="arena-content">
+                <span class="arena-badge">🌊 ARENA 1</span>
+                <h3 class="arena-title">Quantum Information & Random Walks</h3>
+                <p class="arena-period">2003–2007</p>
+                <p class="arena-description">
+                    Foundational work demonstrating <strong>quantum advantage</strong> through quantum random walks. The landmark 2007 paper has 114 citations, making it the most highly cited single work in the entire portfolio. This arena establishes quantum information theory principles and demonstrates computational speedup over classical algorithms. <strong>3 papers</strong> with <strong>169 total citations</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Arena 2 -->
+        <section id="arena2" class="arena-section alt">
+            <div class="arena-images small">
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1553531088-fde7ec37f6b2?w=400&h=300&fit=crop');"></div>
+                </div>
+            </div>
+            <div class="arena-content">
+                <span class="arena-badge">🔍 ARENA 2</span>
+                <h3 class="arena-title">Weak Values & Measurement Theory</h3>
+                <p class="arena-period">2007–2009</p>
+                <p class="arena-description">
+                    Paradigm-shifting research showing that quantum observables can exist <strong>outside their eigenvalue spectrum</strong>. Published in Physical Review Letters, this work challenges conventional quantum mechanics interpretation. Demonstrates how weak measurements reveal hidden quantum properties enabling sub-shot-noise quantum metrology. <strong>2 papers</strong> with <strong>35 total citations</strong>.
+                </p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Arena 3 -->
+        <section id="arena3" class="arena-section">
+            <div class="arena-images">
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1542728220-7d93dedc69d7?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1537903904737-13fc97d5e027?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1620572494309-e0c0a8c0c9d8?w=400&h=300&fit=crop');"></div>
+                </div>
+            </div>
+            <div class="arena-content">
+                <span class="arena-badge">⚡ ARENA 3</span>
+                <h3 class="arena-title">Cavity QED Fundamentals</h3>
+                <p class="arena-period">2004–2010</p>
+                <p class="arena-description">
+                    Establishes theoretical foundations for <strong>coherent light-matter interactions</strong> in high-quality cavities. Demonstrates quantum state engineering with sub-Planck structures (77 citations - highly influential). Bridges atomic cavity QED to semiconductor systems, making it the cornerstone for subsequent quantum dot research. <strong>3 papers</strong> with <strong>220 total citations</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Arena 4 -->
+        <section id="arena4" class="arena-section alt">
+            <div class="arena-images">
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1574482620811-1aa16ffe3c82?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1519452575417-564c1401ecc0?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=400&h=300&fit=crop');"></div>
+                </div>
+            </div>
+            <div class="arena-content">
+                <span class="arena-badge">💎 ARENA 4</span>
+                <h3 class="arena-title">Entangled Photon Sources</h3>
+                <p class="arena-period">2009–2020</p>
+                <p class="arena-description">
+                    Develops <strong>on-demand entangled photon sources</strong> from quantum dots. Demonstrates that semiconductor systems match atomic systems while offering scalability and photonic circuit integration. Shows paradigm shift where phonon interactions create rather than destroy entanglement. Foundation for quantum communication and computing. <strong>3 papers</strong> with <strong>28 total citations</strong>.
+                </p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- Arena 5 -->
+        <section id="arena5" class="arena-section">
+            <div class="arena-images">
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1535721471691-d0a0de57cafc?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1590592112949-5bde059fcd33?w=400&h=300&fit=crop');"></div>
+                </div>
+            </div>
+            <div class="arena-content">
+                <span class="arena-badge">🚀 ARENA 5</span>
+                <h3 class="arena-title">Multi-Photon Quantum Lasing</h3>
+                <p class="arena-period">2024–2025</p>
+                <p class="arena-description">
+                    The <strong>current research frontier</strong> moving beyond single-photon sources to engineered multi-photon quantum states. Demonstrates <strong>hyperradiant lasing</strong> with quantum noise suppression below the standard quantum limit. Represents collective quantum emission where multiple quantum dots generate bright, coherent quantum light. Rapidly accelerating field with high early citation impact. <strong>3 papers</strong> with <strong>10 total citations</strong>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Arena 6 -->
+        <section id="arena6" class="arena-section alt">
+            <div class="arena-images small">
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=400&h=300&fit=crop');"></div>
+                </div>
+                <div class="paper-card">
+                    <div class="paper-image" style="background-image: url('https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop');"></div>
+                </div>
+            </div>
+            <div class="arena-content">
+                <span class="arena-badge">🌡️ ARENA 6</span>
+                <h3 class="arena-title">Phonon-Engineered Control</h3>
+                <p class="arena-period">2023–2025</p>
+                <p class="arena-description">
+                    Transformative approach treating <strong>phonon coupling as a resource</strong> rather than detriment. Demonstrates self-induced transparency and vector beam generation in quantum dot media. Enables quantum technologies at practical temperatures from ultracold to room-temperature operation. Path toward scalable, compact quantum devices without extreme cooling requirements. <strong>2 papers</strong> with <strong>7 total citations</strong>.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__col">
+                <h3>Contact</h3>
+                <p>School of Basic Sciences</p>
+                <p>IIT Mandi, Kamand Campus</p>
+                <p>Mandi - 175005, India</p>
+                <br>
+                <p>Email: ppathak@iitmandi.ac.in</p>
+            </div>
+            <div class="footer__col">
+                <h3>Research Arenas</h3>
+                <a href="#arena1" class="footer__link">Quantum Information</a>
+                <a href="#arena2" class="footer__link">Weak Values</a>
+                <a href="#arena3" class="footer__link">Cavity QED</a>
+                <a href="#arena4" class="footer__link">Entangled Photons</a>
+                <a href="#arena5" class="footer__link">Multi-Photon Lasing</a>
+                <a href="#arena6" class="footer__link">Phonon Control</a>
+            </div>
+            <div class="footer__col">
+                <h3>Affiliations</h3>
+                <p>Indian Institute of Technology Mandi</p>
+                <p>School of Basic Sciences</p>
+                <p><strong>Theoretical Quantum Optics Lab</strong></p>
+            </div>
+        </div>
+        <div class="footer__copyright">
+            &copy; 2026 Theoretical Quantum Optics Lab, IIT Mandi. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Navigation Toggle Script -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.navbar__link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

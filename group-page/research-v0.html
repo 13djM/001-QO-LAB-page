@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Highlights - Dr. Pradyuman K. Pathak | TQO Lab</title>
+
+    <!-- External Libs -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.min.css" rel="stylesheet" type="text/css">
+    <link href="css/navbar-paper.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <style>
+        /* Research Page Specific Styles (v0.5 - Restructured & Physics-Driven) */
+
+        body {
+            background-color: var(--color-bg-body);
+        }
+
+        .research-hero {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--color-bg-body) 0%, #fff 100%);
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .research-hero h1 {
+            font-family: var(--font-heading);
+            font-size: 3em;
+            color: var(--color-text-main);
+            margin-bottom: 16px;
+        }
+
+        .research-hero p {
+            font-size: 1.25em;
+            color: var(--color-text-light);
+            font-weight: 300;
+            margin: 0;
+        }
+
+        /* Vision Section */
+        .vision-section {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .vision-section h2 {
+            font-family: var(--font-heading);
+            font-size: 2em;
+            margin-bottom: 24px;
+            color: var(--color-text-main);
+        }
+
+        .vision-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--color-text);
+            margin-bottom: 24px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--color-primary);
+            margin: 0 auto 32px;
+        }
+
+        /* Arenas Layout */
+        .arenas-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1px 80px;
+            /* 1px side padding */
+        }
+
+        /* Individual Research Area Box */
+        .arena-box {
+            background: linear-gradient(135deg, var(--base3) 0%, var(--base2) 100%);
+            /* Solarized Light Gradient */
+            padding: 40px;
+            margin-bottom: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .arena-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--color-primary);
+            font-size: 0.85em;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Typography Matching index.html */
+        .arena-title {
+            color: var(--color-secondary);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            /* Matches h3 likely ~24px */
+            font-family: var(--font-heading);
+            font-weight: 700;
+        }
+
+        .arena-description {
+            margin-bottom: var(--space-md);
+            /* Font styles handled by .vision-text class now */
+        }
+
+        /* Image Styling */
+        .arena-images-wrapper {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .arena-img-item {
+            height: 300px;
+            /* Bigger paper boxes */
+            width: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+            border-radius: 6px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+
+        /* Class for artistic JPGs (Cover) */
+        .img-cover {
+            background-size: cover;
+        }
+
+        /* Class for technical Plots/PNGs (Contain) */
+        .img-contain {
+            background-size: contain;
+            background-color: #fff;
+            /* Explicit white bg for plots */
+            border: 1px solid #e0e0e0;
+        }
+
+        .arena-img-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Highlight Logic */
+        .paper-highlight-1 {
+            flex: 0 0 100%;
+        }
+
+        .paper-highlight-2 {
+            flex: 0 0 calc(50% - 10px);
+        }
+
+        /* Bootstrap Overrides */
+        .row.display-flex {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        @media (max-width: 991px) {
+            .arena-box {
+                padding: 30px;
+            }
+
+            .paper-highlight-2 {
+                flex: 0 0 100%;
+                margin-bottom: 20px;
+            }
+
+            .paper-highlight-2:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .arenas-container {
+                /* Constrain padding as requested */
+            }
+
+            .mobile-tight-padding {
+                padding-left: 1px;
+                padding-right: 1px;
+            }
+
+            .row.display-flex {
+                display: block;
+            }
+
+            .arena-text-col {
+                margin-bottom: 30px;
+            }
+
+            .arena-images-wrapper {
+                flex-direction: column;
+            }
+
+            .paper-highlight-2 {
+                flex: 0 0 100%;
+            }
+
+            .arena-img-item {
+                height: 250px;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar__content">
+            <a href="index.html" class="navbar__brand">
+                <img src="assets/images/logo.png" alt="TQO Lab Logo" class="navbar__logo">
+            </a>
+            <button class="navbar__toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
+            <ul class="navbar__menu" id="nav-menu">
+                <li><a href="index.html" class="navbar__link">Home</a></li>
+                <li><a href="research.html" class="navbar__link" style="color: var(--color-primary);">Research</a></li>
+                <li><a href="publications.html" class="navbar__link">Publications</a></li>
+                <li><a href="members.html" class="navbar__link">Members</a></li>
+                <li><a href="teaching.html" class="navbar__link">Teaching</a></li>
+                <li><a href="contact.html" class="navbar__link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="research-hero">
+        <div class="container">
+            <h1>Research Highlights</h1>
+            <p>Quantum Optics: Theory to Technology</p>
+        </div>
+    </header>
+
+    <main>
+        <!-- Vision Section -->
+        <section class="vision-section">
+            <h2>Research Vision</h2>
+            <div class="divider"></div>
+            <p class="vision-text">
+                Dr. Pathak's research program pioneers the development of <strong>quantum light sources based on
+                    semiconductor quantum dots</strong> embedded in photonic crystal cavities. His work bridges
+                fundamental cavity quantum electrodynamics with practical solid-state quantum photonics, addressing both
+                fundamental physics and technological applications for quantum information processing.
+            </p>
+        </section>
+
+        <!-- Arenas Container -->
+        <div class="container arenas-container mobile-tight-padding">
+
+            <!-- 1. Quantum Coherence & Lasing (Old Arena 5) -->
+            <div class="arena-box">
+                <div class="row display-flex">
+                    <div class="col-md-6 col-sm-12 arena-text-col">
+                        <span class="arena-badge">ARENA 1</span>
+                        <h3 class="arena-title">Quantum Coherence & Lasing</h3>
+                        <p class="arena-description vision-text">
+                            Coherence establishes the phase relationship between quantum emitters, a prerequisite for
+                            collective phenomena. We investigate hyperradiant lasing in quantum dot-cavity systems,
+                            where cooperative emission overcomes the standard quantum limit, enabling robust,
+                            threshold-less coherent light generation.
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <div class="arena-images-wrapper">
+                            <!-- Single Image: Cooperative Lasing -->
+                            <div class="arena-img-item paper-highlight-1 img-contain"
+                                style="background-image: url('papers/Cooperative-two-photon-lasing-lava2024.png');">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Semiconductor Quantum Optics (Old Arena 6) -->
+            <div class="arena-box">
+                <div class="row display-flex">
+                    <div class="col-md-6 col-sm-12 arena-text-col">
+                        <span class="arena-badge">ARENA 2</span>
+                        <h3 class="arena-title">Semiconductor Quantum Optics</h3>
+                        <p class="arena-description vision-text">
+                            We demonstrate phonon-induced control in semiconductor quantum dots, exploiting
+                            electron-phonon interactions to induce transparency and generate arbitrary vector beams.
+                            This establishes a solid-state platform for coherent control comparable to atomic systems.
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <div class="arena-images-wrapper">
+                            <!-- Two Images: Samit2024 + Diagram -->
+                            <div class="arena-img-item paper-highlight-2 img-contain"
+                                style="background-image: url('papers/samit2024.png');">
+                            </div>
+                            <div class="arena-img-item paper-highlight-2 img-contain"
+                                style="background-image: url('papers/samit2024-diagram.png');">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Quantum Entanglement (Old Arena 4) -->
+            <div class="arena-box">
+                <div class="row display-flex">
+                    <div class="col-md-6 col-sm-12 arena-text-col">
+                        <span class="arena-badge">ARENA 3</span>
+                        <h3 class="arena-title">Quantum Entanglement</h3>
+                        <p class="arena-description vision-text">
+                            Quantum entanglement is the primary resource for quantum communication and cryptography. We
+                            develop on-demand sources of entangled photons using semiconductor quantum dots, achieving
+                            high fidelity and brightness suitable for scalable quantum networks.
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <div class="arena-images-wrapper">
+                            <!-- Two Images: Entangled 2009 + Singh 2020 -->
+                            <div class="arena-img-item paper-highlight-2 img-contain"
+                                style="background-image: url('papers/entangled-pathak2009.png');">
+                            </div>
+                            <div class="arena-img-item paper-highlight-2 img-contain"
+                                style="background-image: url('papers/continous-singh2020.png');">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Quantum Measurement Theory (Old Arena 2) -->
+            <div class="arena-box">
+                <div class="row display-flex">
+                    <div class="col-md-6 col-sm-12 arena-text-col">
+                        <span class="arena-badge">ARENA 4</span>
+                        <h3 class="arena-title">Quantum Measurement Theory</h3>
+                        <p class="arena-description vision-text">
+                            Weak values allow the probing of quantum systems within the uncertainty limits, revealing
+                            properties inaccessible to strong measurements. Our research demonstrates how weak
+                            measurements can exist outside the eigenvalue spectrum, enabling sub-shot-noise metrology
+                            and signal amplification.
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <div class="arena-images-wrapper">
+                            <!-- Single Image: Weak Values Plot -->
+                            <div class="arena-img-item paper-highlight-1 img-contain"
+                                style="background-image: url('papers/weak-values-pathak2007.png');">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Quantum Information Theory (Old Arena 1) -->
+            <div class="arena-box">
+                <div class="row display-flex">
+                    <div class="col-md-6 col-sm-12 arena-text-col">
+                        <span class="arena-badge">ARENA 5</span>
+                        <h3 class="arena-title">Quantum Information Theory</h3>
+                        <p class="arena-description vision-text">
+                            Quantum random walks generalize classical random walks by exploiting quantum superposition
+                            to explore multiple paths simultaneously. We provide a theoretical framework for
+                            discrete-time quantum walks, demonstrating their algorithmic advantage in search protocols
+                            and quantum simulations.
+                        </p>
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        <div class="arena-images-wrapper">
+                            <!-- Single Image: QRW Plot -->
+                            <div class="arena-img-item paper-highlight-1 img-contain"
+                                style="background-image: url('papers/QRW-pathak2007.png');">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__grid">
+            <div class="footer__col">
+                <h3>Contact</h3>
+                <p>School of Basic Sciences</p>
+                <p>IIT Mandi, Kamand Campus</p>
+                <p>Mandi - 175005, India</p>
+                <br>
+                <p>Email: ppathak@iitmandi.ac.in</p>
+            </div>
+            <div class="footer__col">
+                <h3>Quick Links</h3>
+                <a href="research.html" class="footer__link">Research Themes</a>
+                <a href="members.html" class="footer__link">Group Members</a>
+                <a href="publications.html" class="footer__link">Publications</a>
+                <a href="teaching.html" class="footer__link">Teaching Resources</a>
+            </div>
+            <div class="footer__col">
+                <h3>Affiliations</h3>
+                <p>Indian Institute of Technology Mandi</p>
+                <p>School of Basic Sciences</p>
+            </div>
+        </div>
+        <div class="footer__copyright">
+            &copy; 2026 Theoretical Quantum Optics Lab, IIT Mandi.
+        </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="assets/js/navigation.js"></script>
+</body>
+
+</html>
