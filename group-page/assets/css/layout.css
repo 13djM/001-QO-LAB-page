@@ -100,13 +100,12 @@ body {
 
 /* Footer */
 .footer {
-    background: linear-gradient(90deg, #902035 0%, #b03045 50%, #902035 100%);
-    color: white;
-    /* Default text color (though we override specific elements) */
+    background: #0a0a15;
+    /* Deep Black */
+    color: #9999aa;
     padding: var(--space-lg) 0;
     margin-top: auto;
     position: relative !important;
-    /* Override legacy absolute positioning */
     width: 100%;
 }
 
@@ -237,5 +236,48 @@ body {
     .navbar__menu.open {
         display: flex;
         /* Show when toggled */
+    }
+}
+
+/* Footer Signature - Modern Glow */
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Roboto:wght@400&display=swap');
+
+.footer-signature {
+    font-family: 'Allura', cursive;
+    color: #ffd700 !important;
+    /* Gold */
+    font-size: 2rem;
+    /* Initial requested size */
+    font-style: italic;
+    text-decoration: none;
+    letter-spacing: 0;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    /* Glow */
+    display: inline-block;
+    margin: 0 8px;
+    transition: all 0.3s ease;
+}
+
+.footer-signature:hover {
+    color: #fff !important;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transform: scale(1.05);
+}
+
+/* Mobile Break */
+.signature-break {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .signature-break {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .footer-signature {
+        font-size: 1.5rem;
+        /* Slightly smaller on mobile but still prominent */
     }
 }

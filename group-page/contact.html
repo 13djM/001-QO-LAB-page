@@ -24,7 +24,22 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap"
         rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Roboto:wght@400&display=swap" rel="stylesheet">
 
+    <style>
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -33,7 +48,7 @@
             <a href="index.html" class="navbar__brand">
                 <img src="assets/images/logo.png" alt="TQO Lab Logo" class="navbar__logo">
             </a>
-            <button class="navbar__toggle" id="menu-toggle" aria-label="Toggle navigation"></button>
+            <button class="navbar__toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
             <ul class="navbar__menu" id="nav-menu">
                 <li><a href="index.html" class="navbar__link">Home</a></li>
                 <li><a href="research.html" class="navbar__link">Research</a></li>
@@ -51,7 +66,7 @@
     </header>
 
     <main class="container" style="padding-bottom: 80px;">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px;">
+        <div class="contact-grid">
 
             <!-- Contact Info -->
             <div id="contact-info">
@@ -70,8 +85,9 @@
 
                 <div style="margin-bottom: 24px;">
                     <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Email</h3>
-                    <p><a href="mailto:ppathak@iitmandi.ac.in"
-                            style="color: var(--color-primary); text-decoration: none;">ppathak@iitmandi.ac.in</a></p>
+                    <p><a href="mailto:d25084@students.iitmandi.ac.in"
+                            style="color: var(--color-primary); text-decoration: none;">d25084@students.iitmandi.ac.in</a>
+                    </p>
                 </div>
 
                 <div>
@@ -82,7 +98,8 @@
 
             <!-- Contact Form -->
             <div>
-                <form id="contact-form" action="#" method="POST"
+                <form id="contact-form" action="mailto:d25084@students.iitmandi.ac.in" method="POST"
+                    enctype="text/plain"
                     style="background: white; padding: 32px; border-radius: 8px; box-shadow: var(--shadow-sm); border: 1px solid var(--color-border);">
                     <div class="form-group">
                         <label for="name" class="form-label">Name</label>
@@ -125,11 +142,11 @@
         <div class="container footer__grid">
             <div class="footer__col">
                 <h3>Contact</h3>
-                <p>School of Basic Sciences</p>
+                <p>School of Physical Sciences</p>
                 <p>IIT Mandi, Kamand Campus</p>
                 <p>Mandi - 175005, India</p>
                 <br>
-                <p>Email: ppathak@iitmandi.ac.in</p>
+                <p>Email: d25084@students.iitmandi.ac.in</p>
             </div>
             <div class="footer__col">
                 <h3>Quick Links</h3>
@@ -141,11 +158,14 @@
             <div class="footer__col">
                 <h3>Affiliations</h3>
                 <p>Indian Institute of Technology Mandi</p>
-                <p>School of Basic Sciences</p>
+                <p>School of Physical Sciences</p>
             </div>
         </div>
         <div class="footer__copyright">
             &copy; 2026 Theoretical Quantum Optics Lab, IIT Mandi.
+            <br>
+            Designed and Maintained by <span class="signature-break"></span> <a href="members/member4.html"
+                class="footer-signature">Dibyajyoti Mech</a>
         </div>
     </footer>
 
